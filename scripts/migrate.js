@@ -1,5 +1,5 @@
 // Chạy: cd server && npm run db:migrate
-// 1. Tạo bảng trong Neon từ db/neon_schema.sql
+// 1. Tạo bảng trong Neon từ db/neon_schema.sql (trong thư mục server)
 // 2. Nếu bảng còn trống, chép dữ liệu từ data/ và client/src/i18n/ vào Neon
 require("dotenv").config({ path: require("path").join(__dirname, "../.env") })
 
@@ -24,7 +24,7 @@ const countRows = async (table) => {
 }
 
 async function main() {
-  const schema = fs.readFileSync(path.join(__dirname, "../../db/neon_schema.sql"), "utf8")
+  const schema = fs.readFileSync(path.join(__dirname, "../db/neon_schema.sql"), "utf8")
   await pool.query(schema)
   console.log("Đã tạo bảng (nếu chưa có).")
 
