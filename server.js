@@ -6,6 +6,8 @@ require("dotenv").config();
 const authRoutes = require("./routes/authRoutes");
 const contactRoutes = require("./routes/contactRoutes");
 const projectRoutes = require("./routes/projectRoutes");
+const chatRoutes = require("./routes/chatRoutes");
+const cvRoutes = require("./routes/cvRoutes");
 
 const app = express();
 
@@ -27,6 +29,8 @@ app.use(express.json());
 app.use("/api/auth", authRoutes);
 app.use("/api/contact", contactRoutes);
 app.use("/api/projects", projectRoutes);
+app.use("/api/chat", chatRoutes);
+app.use("/api/cv", cvRoutes);
 
 app.use("/uploads", express.static(path.join(__dirname, "uploads")));
 

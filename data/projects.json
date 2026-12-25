@@ -2,32 +2,195 @@
   {
     "id": 1,
     "title": "DevHiep Portfolio",
-    "description": "Personal portfolio website",
-    "tech": [
-      "React",
-      "Node",
-      "JWT"
+    "description": "Website portfolio cá nhân của DevHiep, Backend Developer Intern. Giới thiệu bản thân, hành trình, kỹ năng và dự án; có chatbot Gemini trả lời câu hỏi và trang quản trị để quản lý dự án, xem liên hệ. Frontend React và backend Express, triển khai trên Vercel và Render.",
+    "category": "Fullstack",
+    "image": "devhiep-portfolio.png",
+    "problem": "Cần một nơi tập trung thông tin cá nhân, dự án và cách liên hệ, để nhà tuyển dụng xem nhanh. Đồng thời đây là sản phẩm thực hành fullstack: từ giao diện, API, xác thực và upload ảnh đến triển khai thật.",
+    "features": [
+      "Hero và phần giới thiệu, logo công nghệ đổi theo thời gian",
+      "Hành trình từ 2023 đến nay, gồm vị trí làm việc và dự án",
+      "Kỹ năng nhóm theo Frontend, Backend & API, Database, AI, Automation và Tools",
+      "Danh sách dự án với popup chi tiết: bài toán, tính năng, kiến trúc, khó khăn và hướng phát triển",
+      "Chatbot Gemini trả lời câu hỏi về portfolio, kỹ năng, dự án và cách liên hệ",
+      "Song ngữ Việt và Anh, ghi nhớ lựa chọn ngôn ngữ trên trình duyệt",
+      "Trang quản trị: đăng nhập admin, xem và xóa liên hệ, thêm, sửa, xóa dự án kèm upload ảnh bìa"
     ],
-    "category": "Fullstack"
+    "architecture": [
+      "Frontend React gọi API qua VITE_API_URL, deploy trên Vercel",
+      "Backend Express xác thực admin bằng JWT, nhận ảnh upload và phục vụ qua /uploads",
+      "Chatbot gọi Gemini API từ backend, có giới hạn số lần hỏi theo IP",
+      "Liên hệ được lưu vào cơ sở dữ liệu và gửi email thông báo qua Gmail",
+      "Dữ liệu chuyển sang PostgreSQL trên Neon, backend deploy trên Render"
+    ],
+    "challenges": [
+      "Trang công khai và admin gọi localhost khi deploy: thống nhất mọi nơi gọi API qua VITE_API_URL",
+      "Chatbot trả lỗi 404 do tên model Gemini cũ: đổi sang model hiện hành và ghi log chi tiết phản hồi lỗi",
+      "Ảnh dự án bị thêm tiền tố /uploads hai lần: dùng hàm getImageUrl chung cho mọi nơi hiển thị ảnh",
+      "Dữ liệu JSON không phù hợp khi nhiều request ghi cùng lúc: chuyển sang PostgreSQL trên Neon"
+    ],
+    "future": [
+      "Bảo mật: băm mật khẩu admin, giới hạn số lần đăng nhập, mã hóa nội dung liên hệ khi đưa vào email",
+      "Hoàn tất chuyển dữ liệu sang Neon và bỏ các file JSON",
+      "Thêm đường dẫn tới trang quản trị trên thanh điều hướng, hoàn thiện liên kết mạng xã hội và nút tải CV"
+    ],
+    "stack": [
+      "React",
+      "Vite",
+      "Express",
+      "Node.js",
+      "PostgreSQL (Neon)",
+      "JWT",
+      "Gemini API",
+      "Vercel",
+      "Render"
+    ],
+    "demo": "https://devhiep-portfolio.vercel.app",
+    "number": 1
   },
   {
-    "id": 1769634723539,
-    "title": "UPDATED PROJECT",
-    "description": "Test admin add",
-    "category": "React"
+    "id": 1769634723540,
+    "title": "CafeLoop – Cafe Discovery Platform",
+    "description": "Web fullstack giúp tìm quán cafe ở Hà Nội theo nhu cầu như học bài, check-in hay yên tĩnh, có bộ lọc, trang chi tiết và đánh giá công khai. Tự phát triển toàn bộ frontend và backend, xác thực JWT bằng cookie httpOnly giữa hai domain, và chuyển cơ sở dữ liệu từ MongoDB sang PostgreSQL (Neon). Triển khai trên Vercel và Render.",
+    "category": "Fullstack",
+    "image": "cafeloop-home.png",
+    "stack": [
+      "React",
+      "Vite",
+      "Tailwind CSS",
+      "Node.js",
+      "Express",
+      "PostgreSQL (Neon)",
+      "JWT",
+      "Vercel",
+      "Render"
+    ],
+    "github": "https://github.com/lchiep/Cafe_Loop",
+    "demo": "https://cafe-loop.vercel.app",
+    "features": [
+      "Trang chủ với ô tìm kiếm, thống kê, quán nổi bật và thanh chủ đề",
+      "Phân loại 10 chủ đề: Good drink, Yên tĩnh, Học & làm việc, Check-in, Rooftop, Pub & Chill, Lãng mạn, Vintage, Sang trọng, Ngoài trời",
+      "Tìm theo tên, khu vực, tiện ích; lọc theo khoảng cách và mức giá; sắp xếp theo đánh giá, gần nhất hoặc giá thấp",
+      "Trang chi tiết quán: ảnh, đồ uống, giờ mở cửa, mức giá, tiện ích và đánh giá",
+      "Đăng ký, đăng nhập, yêu thích, lịch sử xem, hồ sơ cá nhân và trang đánh giá của tôi",
+      "Đánh giá công khai: người dùng đã đăng nhập viết đánh giá, mọi người đều xem được",
+      "Giao diện sáng/tối, hiển thị tốt trên điện thoại và máy tính; widget thời tiết và đồng hồ Hà Nội"
+    ],
+    "challenges": [
+      "Xác thực JWT trong cookie httpOnly giữa hai domain Vercel và Render: cấu hình cookie secure, sameSite none và CORS khớp chính xác",
+      "Chuyển cơ sở dữ liệu từ MongoDB Atlas sang PostgreSQL trên Neon, viết script khởi tạo và nhập dữ liệu từ Excel",
+      "Backend gói Free trên Render ngủ khi không có truy cập, lần tải đầu chậm khoảng 50 giây",
+      "Biến VITE_ được nhúng vào bundle lúc build, đổi giá trị phải deploy lại",
+      "Từng để lộ khóa cơ sở dữ liệu trong lịch sử git: từ đó không commit .env và đổi khóa ngay"
+    ],
+    "problem": "Người dùng mất nhiều thời gian lướt Google Maps hay mạng xã hội để tìm quán phù hợp mục đích. CafeLoop gom 19 quán ở Hà Nội vào một nơi, gắn nhãn theo chủ đề và cho lọc nhanh để chọn quán trong vài thao tác.",
+    "architecture": [
+      "Vercel phục vụ bản build React, có rewrite để chạy kiểu SPA",
+      "Trình duyệt gọi API trên Render, địa chỉ lấy từ biến VITE_API_URL lúc build",
+      "Express kiểm tra CORS theo CLIENT_URL, đọc cookie JWT để xác định người dùng",
+      "Server truy vấn PostgreSQL trên Neon và trả về JSON",
+      "React Query cache dữ liệu và hiển thị trạng thái tải, lỗi"
+    ],
+    "future": [
+      "Đặt bàn (Reservation)",
+      "Nút chỉ đường mở Google Maps, bổ sung tọa độ thật cho từng quán",
+      "Đăng nhập mạng xã hội thật (hiện mới có giao diện)",
+      "Mở rộng danh sách quán và cho người dùng tải ảnh lên"
+    ],
+    "number": 2
   },
   {
-    "id": 1770401744078,
-    "title": "...",
-    "description": "...",
-    "category": "...",
-    "image": ""
+    "id": 1769634723541,
+    "number": 3,
+    "title": "ENOLA – Đặt bàn",
+    "description": "Trang đặt bàn online cho một nhà hàng đồ Tây tại Hà Nội. Khách chọn ngày, giờ và bàn trên sơ đồ, giữ bàn tạm và tra cứu đơn mà không cần tạo tài khoản. Đang ở bản deploy demo với dữ liệu mẫu.",
+    "category": "Fullstack",
+    "image": "enola-khach.png",
+    "gallery": [
+      {
+        "image": "enola-khach.png",
+        "caption": "Trang chủ và thực đơn"
+      }
+    ],
+    "problem": "Đặt bàn qua điện thoại hoặc tin nhắn dễ bị trùng bàn và mất thời gian xác nhận. Khách cần tự xem bàn trống và đặt ngay trên web.",
+    "features": [
+      "Xem thực đơn, có nút dẫn sang trang đặt bàn",
+      "Chọn ngày, giờ và số khách, xem bàn trống trên sơ đồ tầng 1, tầng 2 và ban công",
+      "Giữ bàn tạm 15 phút khi đang điền thông tin, có đồng hồ đếm ngược",
+      "Tra cứu đơn bằng mã đặt bàn hoặc tên kèm 4 số cuối điện thoại, tự hủy đơn trước giờ đặt ít nhất 2 tiếng",
+      "Không cần tạo tài khoản để đặt bàn"
+    ],
+    "challenges": [
+      "Chống đặt trùng bàn: kiểm tra lại khả dụng ngay khi tạo đơn trong cùng một transaction, kết hợp ràng buộc ở cơ sở dữ liệu, chỉ báo thành công khi đã lưu xong",
+      "Quy tắc nghiệp vụ: mỗi lượt ăn 90 phút cộng 15 phút dọn, giữ chỗ cho khách đến trễ khác nhau giữa ngày thường và cuối tuần"
+    ],
+    "stack": [
+      "React 19",
+      "TypeScript",
+      "Tailwind CSS",
+      "NestJS",
+      "PostgreSQL (Supabase)",
+      "Prisma",
+      "Socket.IO",
+      "JWT",
+      "Vercel",
+      "Render"
+    ],
+    "github": "https://github.com/lchiep/Restaurant-Booking",
+    "demo": "https://enola-restaurant.vercel.app"
   },
   {
-    "id": 1770499927071,
-    "title": " Test project ",
-    "description": " Test desc ",
-    "category": " Web ",
-    "image": ""
+    "id": 1769634723542,
+    "number": 3,
+    "title": "ENOLA – Quản lý cửa hàng",
+    "description": "Khu nội bộ cho nhân viên nhà hàng: lễ tân và phục vụ theo dõi đơn, check-in, đổi hoặc gộp bàn theo thời gian thực. Đang ở bản deploy demo với dữ liệu mẫu.",
+    "category": "Fullstack",
+    "image": "enola-quan-ly.png",
+    "gallery": [
+      {
+        "image": "enola-van-hanh.png",
+        "caption": "Vận hành đơn đặt bàn"
+      },
+      {
+        "image": "enola-tong-quan.png",
+        "caption": "Tổng quan doanh thu"
+      },
+      {
+        "image": "enola-thuc-don.png",
+        "caption": "Quản lý thực đơn"
+      }
+    ],
+    "features": [
+      "Danh sách đơn theo ngày, xem chi tiết, check-in, đổi hoặc gộp bàn",
+      "Bảng sức chứa và cảnh báo hết chỗ cho lễ tân",
+      "Thông báo realtime khi có đơn mới, đơn bị hủy, hết hạn hoặc bàn đổi trạng thái",
+      "Nhật ký các thao tác quan trọng: hủy, check-in, mở hoặc đóng nhận đơn",
+      "Tổng quan doanh thu và quản lý thực đơn (bật/tắt món, sửa món)",
+      "Phân quyền: phục vụ, lễ tân và quản lý; chỉ lễ tân và quản lý được thu tiền"
+    ],
+    "architecture": [
+      "Frontend React và TypeScript, deploy trên Vercel",
+      "Backend NestJS chia module, kiểm tra quyền và dữ liệu đầu vào ở server, có Swagger cho API",
+      "PostgreSQL trên Supabase, quản lý schema và migration bằng Prisma",
+      "Socket.IO chỉ gửi thông báo sau khi dữ liệu đã lưu, không giữ trạng thái"
+    ],
+    "future": [
+      "Tách khu khách và khu nội bộ thành hai địa chỉ riêng, kiểm tra lại đăng nhập nhân viên qua cookie giữa các domain",
+      "Thay dữ liệu demo bằng bàn, sức chứa và ảnh thật của nhà hàng",
+      "Chuyển API sang gói trả phí trước khi chạy thật, vì gói Free ngủ khi không có truy cập"
+    ],
+    "stack": [
+      "React 19",
+      "TypeScript",
+      "Tailwind CSS",
+      "NestJS",
+      "PostgreSQL (Supabase)",
+      "Prisma",
+      "Socket.IO",
+      "JWT",
+      "Vercel",
+      "Render"
+    ],
+    "github": "https://github.com/lchiep/Restaurant-Booking",
+    "demo": "https://enola-restaurant.vercel.app"
   }
 ]
